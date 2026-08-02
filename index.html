@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Latest News</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <a href="index.html" class="nav-logo">📰 News</a>
+            <div class="nav-links">
+                <a href="index.html" class="nav-link active">Home</a>
+                <a href="sections/categories.html" class="nav-link">Categories</a>
+                <a href="sections/favorites.html" class="nav-link">Favorites</a>
+                <a href="sections/about.html" class="nav-link">About</a>
+                <a href="sections/contact.html" class="nav-link">Contact</a>
+            </div>
+        </nav>
+        <div class="header-content">
+            <h1>📰 Latest News</h1>
+            <div class="search-container">
+                <input 
+                    type="text" 
+                    id="searchInput" 
+                    placeholder="Search news..." 
+                    class="search-input"
+                >
+                <button id="searchBtn" class="search-btn">Search</button>
+            </div>
+        </div>
+        <div class="category-filter">
+            <button class="category-btn active" data-category="general">All</button>
+            <button class="category-btn" data-category="business">Business</button>
+            <button class="category-btn" data-category="technology">Technology</button>
+            <button class="category-btn" data-category="sports">Sports</button>
+            <button class="category-btn" data-category="health">Health</button>
+            <button class="category-btn" data-category="entertainment">Entertainment</button>
+        </div>
+    </header>
+
+    <main>
+        <div id="loading" class="loading">Loading news...</div>
+        <div id="error" class="error"></div>
+        <div id="newsContainer" class="news-container"></div>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 News Website | Data from Newsdata.io</p>
+    </footer>
+</body>
+</html>
