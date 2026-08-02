@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Favorites - News Website</title>
+    <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <a href="../index.html" class="nav-logo">📰 News</a>
+            <div class="nav-links">
+                <a href="../index.html" class="nav-link">Home</a>
+                <a href="categories.html" class="nav-link">Categories</a>
+                <a href="favorites.html" class="nav-link active">Favorites</a>
+                <a href="about.html" class="nav-link">About</a>
+                <a href="contact.html" class="nav-link">Contact</a>
+            </div>
+        </nav>
+        <div class="header-content">
+            <h1>❤️ My Favorite Articles</h1>
+            <p style="color: rgba(255,255,255,0.8); margin-top: 0.5rem;">Save articles to read them later</p>
+        </div>
+    </header>
+
+    <main>
+        <div id="emptyState" class="empty-state">
+            <div class="empty-state-icon">📚</div>
+            <p class="empty-state-text">No favorite articles yet</p>
+            <p style="color: #95a5a6;">Start adding articles to your favorites by clicking the heart icon!</p>
+            <a href="../index.html" style="display: inline-block; margin-top: 1rem; padding: 0.75rem 1.5rem; background: var(--secondary); color: white; text-decoration: none; border-radius: 6px; font-weight: 600;">Browse News</a>
+        </div>
+
+        <div id="favoritesContainer" class="news-container" style="display: none;"></div>
+        
+        <div id="clearButtonContainer" style="display: none; text-align: center; margin-top: 2rem;">
+            <button onclick="clearAllFavorites()" style="padding: 0.75rem 2rem; background: var(--accent); color: white; border: none; border-radius: 6px; cursor: pointer; font-weight: 600;">Clear All Favorites</button>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 News Website | Data from Newsdata.io</p>
+    </footer>
+</body>
+</html>

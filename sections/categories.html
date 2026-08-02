@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Categories - News Website</title>
+    <link rel="stylesheet" href="../styles.css" />
+  </head>
+  <body>
+    <header>
+      <nav class="navbar">
+        <a href="../index.html" class="nav-logo">📰 News</a>
+        <div class="nav-links">
+          <a href="../index.html" class="nav-link">Home</a>
+          <a href="categories.html" class="nav-link active">Categories</a>
+          <a href="favorites.html" class="nav-link">Favorites</a>
+          <a href="about.html" class="nav-link">About</a>
+          <a href="contact.html" class="nav-link">Contact</a>
+        </div>
+      </nav>
+      <div class="header-content">
+        <h1>📂 Browse by Category</h1>
+        <p style="color: rgba(255, 255, 255, 0.8); margin-top: 0.5rem">
+          Select a category to view the latest news
+        </p>
+      </div>
+    </header>
+
+    <main>
+      <div class="categories-grid">
+        <div class="category-card" onclick="viewCategory('general')">
+          <div class="category-icon">📰</div>
+          <h3>General</h3>
+          <p>Top stories and general news</p>
+        </div>
+        <div class="category-card" onclick="viewCategory('business')">
+          <div class="category-icon">💼</div>
+          <h3>Business</h3>
+          <p>Markets, finance, and economy</p>
+        </div>
+        <div class="category-card" onclick="viewCategory('technology')">
+          <div class="category-icon">💻</div>
+          <h3>Technology</h3>
+          <p>Tech innovation and gadgets</p>
+        </div>
+        <div class="category-card" onclick="viewCategory('sports')">
+          <div class="category-icon">⚽</div>
+          <h3>Sports</h3>
+          <p>Games, scores, and athletes</p>
+        </div>
+        <div class="category-card" onclick="viewCategory('health')">
+          <div class="category-icon">🏥</div>
+          <h3>Health</h3>
+          <p>Medical news and wellness</p>
+        </div>
+        <div class="category-card" onclick="viewCategory('entertainment')">
+          <div class="category-icon">🎬</div>
+          <h3>Entertainment</h3>
+          <p>Movies, music, and celebrities</p>
+        </div>
+      </div>
+
+      <div id="categoryNews" style="display: none; margin-top: 3rem">
+        <div
+          style="
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+          "
+        >
+          <h2
+            id="categoryTitle"
+            style="color: var(--primary); font-size: 1.8rem"
+          ></h2>
+          <button
+            onclick="closeCategoryNews()"
+            style="
+              padding: 0.5rem 1.5rem;
+              background: var(--accent);
+              color: white;
+              border: none;
+              border-radius: 6px;
+              cursor: pointer;
+              font-weight: 600;
+            "
+          >
+            Back to Categories
+          </button>
+        </div>
+        <div id="loading" class="loading" style="display: none">
+          Loading news...
+        </div>
+        <div id="error" class="error"></div>
+        <div id="newsContainer" class="news-container"></div>
+      </div>
+    </main>
+
+    <footer>
+      <p>&copy; 2026 News Website | Data from Newsdata.io</p>
+    </footer>
+  </body>
+</html>

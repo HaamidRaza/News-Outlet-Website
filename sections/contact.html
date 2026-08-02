@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact - News Website</title>
+    <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <a href="../index.html" class="nav-logo">📰 News</a>
+            <div class="nav-links">
+                <a href="../index.html" class="nav-link">Home</a>
+                <a href="categories.html" class="nav-link">Categories</a>
+                <a href="favorites.html" class="nav-link">Favorites</a>
+                <a href="about.html" class="nav-link">About</a>
+                <a href="contact.html" class="nav-link active">Contact</a>
+            </div>
+        </nav>
+        <div class="header-content">
+            <h1>📧 Get In Touch</h1>
+            <p style="color: rgba(255,255,255,0.8); margin-top: 0.5rem;">We'd love to hear from you</p>
+        </div>
+    </header>
+
+    <main>
+        <div style="max-width: 600px; margin: 0 auto;">
+            <div class="page-container">
+                <div id="successMessage" class="error" style="background: #d4edda; color: #155724; border-left-color: #28a745; display: none;">
+                    ✓ Thank you for your message! We'll get back to you soon.
+                </div>
+
+                <form id="contactForm">
+                    <div class="form-group">
+                        <label class="form-label" for="name">Full Name</label>
+                        <input 
+                            type="text" 
+                            id="name" 
+                            name="name" 
+                            class="form-input" 
+                            required
+                            placeholder="Enter your full name"
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="email">Email Address</label>
+                        <input 
+                            type="email" 
+                            id="email" 
+                            name="email" 
+                            class="form-input" 
+                            required
+                            placeholder="your.email@example.com"
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="subject">Subject</label>
+                        <input 
+                            type="text" 
+                            id="subject" 
+                            name="subject" 
+                            class="form-input" 
+                            required
+                            placeholder="What is this about?"
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="category">Category</label>
+                        <select 
+                            id="category" 
+                            name="category" 
+                            class="form-input"
+                            style="cursor: pointer;"
+                        >
+                            <option value="feedback">General Feedback</option>
+                            <option value="bug">Bug Report</option>
+                            <option value="feature">Feature Request</option>
+                            <option value="partnership">Partnership Inquiry</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="message">Message</label>
+                        <textarea 
+                            id="message" 
+                            name="message" 
+                            class="form-textarea" 
+                            required
+                            placeholder="Tell us what you think..."
+                        ></textarea>
+                    </div>
+
+                    <button type="submit" class="submit-btn">Send Message</button>
+                </form>
+            </div>
+
+            <div class="page-container" style="margin-top: 2rem; background: #f9f9f9;">
+                <h3 class="section-title">Other Ways to Reach Us</h3>
+                <div class="section">
+                    <p class="section-content">
+                        <strong>Email:</strong> info@newswebsite.com<br>
+                        <strong>Response Time:</strong> We aim to respond within 24 hours<br>
+                        <strong>Availability:</strong> Monday - Friday, 9 AM - 6 PM UTC
+                    </p>
+                </div>
+
+                <div class="section">
+                    <h4 class="section-title" style="font-size: 1.1rem; margin-top: 1.5rem;">Quick Links</h4>
+                    <ul class="feature-list">
+                        <li><a href="index.html" style="color: var(--secondary); text-decoration: none;">Browse Latest News</a></li>
+                        <li><a href="categories.html" style="color: var(--secondary); text-decoration: none;">Browse by Category</a></li>
+                        <li><a href="about.html" style="color: var(--secondary); text-decoration: none;">Learn More About Us</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 News Website | Data from Newsdata.io</p>
+    </footer>
+</body>
+</html>
