@@ -124,5 +124,40 @@
     <footer>
         <p>&copy; 2026 News Website | Data from Newsdata.io</p>
     </footer>
+
+    <script>
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const subject = document.getElementById('subject').value;
+            const category = document.getElementById('category').value;
+            const message = document.getElementById('message').value;
+
+            if (name && email && subject && message) {
+                const formData = {
+                    name,
+                    email,
+                    subject,
+                    category,
+                    message,
+                    timestamp: new Date().toISOString()
+                };
+
+                const stored = localStorage.getItem('contact_submissions') || '[]';
+                const submissions = JSON.parse(stored);
+                submissions.push(formData);
+                localStorage.setItem('contact_submissions', JSON.stringify(submissions));
+
+                document.getElementById('successMessage').style.display = 'block';
+                document.getElementById('contactForm').reset();
+
+                setTimeout(() => {
+                    document.getElementById('successMessage').style.display = 'none';
+                }, 5000);
+            }
+        });
+    </script>
 </body>
 </html>

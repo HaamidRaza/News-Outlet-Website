@@ -99,5 +99,128 @@
     <footer>
       <p>&copy; 2026 News Website | Data from Newsdata.io</p>
     </footer>
+
+    <script src="script.js"></script>
+    <script>
+      const API_KEY = ADD_YOUR_OWN_API_KEY_HERE;
+      const API_BASE = "https://newsdata.io/api/1";
+      const pageSize = 20;
+
+      const categoryMap = {
+        general: "top",
+        business: "business",
+        technology: "technology",
+        sports: "sports",
+        health: "health",
+        entertainment: "entertainment",
+      };
+
+      async function viewCategory(category) {
+        const categoryGrid = document.querySelector(".categories-grid");
+        const categoryNews = document.getElementById("categoryNews");
+        const categoryTitle = document.getElementById("categoryTitle");
+        const newsContainer = document.getElementById("newsContainer");
+
+        categoryGrid.style.display = "none";
+        categoryNews.style.display = "block";
+
+        const titles = {
+          general: "General News",
+          business: "Business News",
+          technology: "Technology News",
+          sports: "Sports News",
+          health: "Health News",
+          entertainment: "Entertainment News",
+        };
+
+        categoryTitle.textContent = titles[category] || "News";
+        newsContainer.innerHTML = "";
+        document.getElementById("loading").style.display = "block";
+
+        try {
+          const apiCategory = categoryMap[category];
+          const url = `${API_BASE}/news?category=${apiCategory}&country=us&language=en&apikey=${API_KEY}`;
+          const response = await fetch(url);
+
+          if (!response.ok) throw new Error("Failed to fetch");
+
+          const data = await response.json();
+          document.getElementById("loading").style.display = "none";
+
+          if (data.results && data.results.length > 0) {
+            data.results.forEach((article) => {
+              newsContainer.appendChild(createNewsCard(article));
+            });
+          } else {
+            newsContainer.innerHTML =
+              '<p style="text-align: center; padding: 2rem; grid-column: 1/-1;">No articles found for this category.</p>';
+          }
+        } catch (error) {
+          document.getElementById("loading").style.display = "none";
+          newsContainer.innerHTML = `<p style="text-align: center; padding: 2rem; grid-column: 1/-1; color: var(--accent);">Error loading news. Please try again.</p>`;
+        }
+      }
+
+      function closeCategoryNews() {
+        document.querySelector(".categories-grid").style.display = "grid";
+        document.getElementById("categoryNews").style.display = "none";
+      }
+
+      function createNewsCard(article) {
+        const card = document.createElement("div");
+        card.className = "news-card";
+
+        const imageUrl = article.image_url || null;
+        const source = article.source_id || "News Source";
+        const title = article.title || "No title";
+        const description = article.description || "No description available";
+        const url = article.link;
+        const publishedDate = formatDate(article.pubDate);
+
+        const imageHTML = imageUrl
+          ? `<img src="${imageUrl}" alt="${title}" class="news-image" onerror="this.replaceWith(document.createElement('div')).className='news-image placeholder'; this.textContent='📷';">`
+          : `<div class="news-image placeholder">📷</div>`;
+
+        card.innerHTML = `
+                ${imageHTML}
+                <div class="news-content">
+                    <div class="news-source">${source}</div>
+                    <h2 class="news-title">${title}</h2>
+                    <p class="news-description">${description}</p>
+                    <div class="news-footer">
+                        <span class="news-date">${publishedDate}</span>
+                        <a href="${url}" target="_blank" rel="noopener noreferrer" class="read-more">Read More</a>
+                    </div>
+                </div>
+            `;
+
+        return card;
+      }
+
+      function formatDate(dateStr) {
+        const date = new Date(dateStr);
+        const today = new Date();
+        const yesterday = new Date(today);
+        yesterday.setDate(yesterday.getDate() - 1);
+
+        if (date.toDateString() === today.toDateString()) {
+          return date.toLocaleTimeString("en-US", {
+            hour: "2-digit",
+            minute: "2-digit",
+          });
+        } else if (date.toDateString() === yesterday.toDateString()) {
+          return "Yesterday";
+        } else {
+          return date.toLocaleDateString("en-US", {
+            month: "short",
+            day: "numeric",
+            year:
+              date.getFullYear() !== today.getFullYear()
+                ? "numeric"
+                : undefined,
+          });
+        }
+      }
+    </script>
   </body>
 </html>

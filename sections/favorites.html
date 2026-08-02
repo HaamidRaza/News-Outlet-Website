@@ -42,5 +42,105 @@
     <footer>
         <p>&copy; 2026 News Website | Data from Newsdata.io</p>
     </footer>
+
+    <script>
+        const FAVORITES_KEY = 'news_favorites';
+
+        function loadFavorites() {
+            const stored = localStorage.getItem(FAVORITES_KEY);
+            return stored ? JSON.parse(stored) : [];
+        }
+
+        function saveFavorites(favorites) {
+            localStorage.setItem(FAVORITES_KEY, JSON.stringify(favorites));
+        }
+
+        function displayFavorites() {
+            const favorites = loadFavorites();
+            const emptyState = document.getElementById('emptyState');
+            const favoritesContainer = document.getElementById('favoritesContainer');
+            const clearButton = document.getElementById('clearButtonContainer');
+
+            if (favorites.length === 0) {
+                emptyState.style.display = 'block';
+                favoritesContainer.style.display = 'none';
+                clearButton.style.display = 'none';
+            } else {
+                emptyState.style.display = 'none';
+                favoritesContainer.style.display = 'grid';
+                clearButton.style.display = 'block';
+                favoritesContainer.innerHTML = '';
+
+                favorites.forEach(article => {
+                    favoritesContainer.appendChild(createNewsCard(article));
+                });
+            }
+        }
+
+        function createNewsCard(article) {
+            const card = document.createElement('div');
+            card.className = 'news-card';
+
+            const imageUrl = article.image_url || null;
+            const source = article.source_id || 'News Source';
+            const title = article.title || 'No title';
+            const description = article.description || 'No description available';
+            const url = article.link;
+            const publishedDate = formatDate(article.pubDate);
+
+            const imageHTML = imageUrl 
+                ? `<img src="${imageUrl}" alt="${title}" class="news-image" onerror="this.replaceWith(document.createElement('div')).className='news-image placeholder'; this.textContent='📷';">`
+                : `<div class="news-image placeholder">📷</div>`;
+
+            card.innerHTML = `
+                ${imageHTML}
+                <div class="news-content">
+                    <div class="news-source">${source}</div>
+                    <h2 class="news-title">${title}</h2>
+                    <p class="news-description">${description}</p>
+                    <div class="news-footer">
+                        <span class="news-date">${publishedDate}</span>
+                        <div style="display: flex; gap: 0.5rem;">
+                            <a href="${url}" target="_blank" rel="noopener noreferrer" class="read-more">Read More</a>
+                            <button onclick="removeFavorite('${article.link}')" style="padding: 0.5rem 1rem; background: var(--accent); color: white; border: none; border-radius: 4px; cursor: pointer; font-size: 0.85rem; font-weight: 600;">Remove</button>
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            return card;
+        }
+
+        function removeFavorite(link) {
+            const favorites = loadFavorites();
+            const updated = favorites.filter(article => article.link !== link);
+            saveFavorites(updated);
+            displayFavorites();
+        }
+
+        function clearAllFavorites() {
+            if (confirm('Are you sure you want to clear all favorites?')) {
+                saveFavorites([]);
+                displayFavorites();
+            }
+        }
+
+        function formatDate(dateStr) {
+            const date = new Date(dateStr);
+            const today = new Date();
+            const yesterday = new Date(today);
+            yesterday.setDate(yesterday.getDate() - 1);
+
+            if (date.toDateString() === today.toDateString()) {
+                return date.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' });
+            } else if (date.toDateString() === yesterday.toDateString()) {
+                return 'Yesterday';
+            } else {
+                return date.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: date.getFullYear() !== today.getFullYear() ? 'numeric' : undefined });
+            }
+        }
+
+        window.addEventListener('load', displayFavorites);
+    </script>
 </body>
 </html>
